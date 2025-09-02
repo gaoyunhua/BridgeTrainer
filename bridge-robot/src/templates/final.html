@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bridge Game Final Result</title>
+</head>
+<body>
+    <h2>Final Result</h2>
+    <table border="1">
+        <tr><th>Contract</th><td>{{ result.contract }}</td></tr>
+        <tr><th>Declarer</th><td>{{ result.declarer }}</td></tr>
+        <tr><th>Tricks Made</th><td>{{ result.tricks_made }}</td></tr>
+        <tr><th>Start Time</th><td>{{ result.start_time }}</td></tr>
+        <tr><th>End Time</th><td>{{ result.end_time }}</td></tr>
+    </table>
+
+    <h3>Bidding Sequence</h3>
+    <table border="1">
+        <tr>
+            <th>Round</th>
+            <th>Player</th>
+            <th>Bid</th>
+        </tr>
+        {% for i, bid in enumerate(result.bids) %}
+        <tr>
+            <td>{{ i+1 }}</td>
+            <td>{{ bid.player }}</td>
+            <td>{{ bid.bid }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Play Sequence</h3>
+    <table border="1">
+        <tr>
+            <th>Trick</th>
+            <th>Player</th>
+            <th>Card</th>
+        </tr>
+        {% set trick = 1 %}
+        {% for seat, cards in result.played_cards.items() %}
+            {% for i, card in enumerate(cards) %}
+            <tr>
+                <td>{{ loop.index if loop.first else '' }}</td>
+                <td>{{ seat }}</td>
+                <td>{{ card }}</td>
+            </tr>
+            {% endfor %}
+        {% endfor %}
+    </table>
+
+    <h3>Hands at Start</h3>
+    <ul>
+        {% for seat, hand in result.hands.items() %}
+            <li><strong>{{ seat }}:</strong> {{ hand|join(', ') }}</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('home') }}">Back to Menu</a>
+
+    <form action="{{ url_for('start_game') }}" method="get">
+        <button type="submit">Start New Deal</button>
+    </form>
+</body>
+</html>

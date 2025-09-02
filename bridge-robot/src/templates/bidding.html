@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bridge Bidding</title>
+    <meta http-equiv="refresh" content="1"> <!-- Auto-refresh every second -->
+</head>
+<body>
+    <h2>Bidding Phase (Robot)</h2>
+    <div>
+        <h3>Seats and Hands</h3>
+        <ul>
+            {% for seat in players %}
+                <li>
+                    <strong>{{ seat }}</strong>:
+                    {% if seat == 'North' %}
+                        {% for card in hands[seat] %}
+                            {% set suit = card[-1] %}
+                            {% set rank = card[:-1] %}
+                            <span style="font-size:18px;">
+                                {{ rank }}
+                                {% if suit == 'S' %}
+                                    <img src="{{ url_for('static', filename='img/spade.png') }}" width="16" style="vertical-align:middle;" />
+                                {% elif suit == 'H' %}
+                                    <img src="{{ url_for('static', filename='img/heart.png') }}" width="16" style="vertical-align:middle;" />
+                                {% elif suit == 'D' %}
+                                    <img src="{{ url_for('static', filename='img/diamond.png') }}" width="16" style="vertical-align:middle;" />
+                                {% elif suit == 'C' %}
+                                    <img src="{{ url_for('static', filename='img/club.png') }}" width="16" style="vertical-align:middle;" />
+                                {% endif %}
+                            </span>
+                        {% endfor %}
+                    {% else %}
+                        [hidden]
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div>
+        <h3>Bids</h3>
+        <table border="1" style="border-collapse:collapse;">
+            <tr>
+                {% for seat in players %}
+                    <th>{{ seat }}</th>
+                {% endfor %}
+            </tr>
+            {% for i in range((bids|length + 3) // 4) %}
+            <tr>
+                {% for j in range(4) %}
+                    <td>
+                        {% set idx = i * 4 + j %}
+                        {% if idx < bids|length %}
+                            {{ bids[idx].bid }}
+                        {% endif %}
+                    </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    <div>
+        <h3>Current Player: {{ current_player }} (Robot is bidding...)</h3>
+        <p>Bidding in progress. Please wait...</p>
+    </div>
+    <div>
+        <img src="{{ url_for('static', filename='img/cardsuit.png') }}" width="16" />
+    </div>
+    <a href="{{ url_for('home') }}">Back to Menu</a>
+
+    {% if not is_robot %}
+    <form method="post">
+        <input type="text" name="bid" placeholder="Enter bid (e.g., 1C, Pass)" required>
+        <button type="submit">Submit Bid</button>
+    </form>
+    {% else %}
+    <p>Robot is bidding...</p>
+    <meta http-equiv="refresh" content="1">
+    {% endif %}
+</body>
+</html>

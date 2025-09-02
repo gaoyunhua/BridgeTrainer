@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bridge Game</title>
+</head>
+<body>
+    <h2>{{ message }}</h2>
+    {% if hand %}
+        <p>Your cards:</p>
+        <ul>
+            {% for card in hand %}
+                <li>{{ card }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <a href="{{ url_for('home') }}">Back to Menu</a>
+</body>
+</html>

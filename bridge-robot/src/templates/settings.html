@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Settings</title>
+</head>
+<body>
+    <h2>Settings</h2>
+    <p>Settings page coming soon.</p>
+    <a href="{{ url_for('home') }}">Back to Menu</a>
+
+    <form method="post" action="{{ url_for('set_players') }}">
+        {% for seat in ['North', 'East', 'South', 'West'] %}
+            <label>
+                {{ seat }}:
+                <select name="player_{{ seat }}">
+                    <option value="human" {% if session.get('player_'+seat) == 'human' %}selected{% endif %}>Human</option>
+                    <option value="robot" {% if session.get('player_'+seat, 'robot') == 'robot' %}selected{% endif %}>Robot</option>
+                </select>
+            </label><br>
+        {% endfor %}
+        <button type="submit">Save Player Settings</button>
+    </form>
+
+    <form method="post">
+        <label>
+            <input type="checkbox" name="auto_play_only" {% if auto_play_only %}checked{% endif %}>
+            Auto-play (no render if all robot)
+        </label>
+        <button type="submit">Save</button>
+    </form>
+</body>
+</html>

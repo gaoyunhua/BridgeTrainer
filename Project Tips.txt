@@ -1,0 +1,48 @@
+Project requireemt:(Project Tips.txt)
+
+1. Platform
+    Python
+    Frask
+    Windows base
+    SQLite database
+    Pytorch
+
+2. Purpose
+    Train bridge card play robot. interface like Bridge Base Online
+
+3. Tranining contruct
+    Use attention and transformer to deal with series play.
+    Self paly and get trained.
+
+
+
+4. UI config.
+    Has Menu
+    Can play with user.
+
+
+5. Code File organized
+    Class base code
+    File word size limit 1000
+    File line limit 200
+    File save to different directory if have different purpose.
+
+
+6. Base function
+    Define compact Memory struct to hold a play snapshot. For recrusive call usage.
+    Define a function to quick evualate the final result.  
+
+
+all sub routine has purpose comment/or revise. Copilot could follow this to come out the update.
+
+
+AI module train data train include below
+
+Input :
+    Biding squence
+    Playing squence
+
+Output :
+    score 
+    or OK to go (for rules)
+    or Fail to go (for rules)

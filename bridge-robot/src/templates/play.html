@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bridge Playing Table</title>
+    <style>
+        .table-layout {
+            width: 400px;
+            height: 400px;
+            margin: auto;
+            border-collapse: collapse;
+        }
+        .table-layout td {
+            text-align: center;
+            vertical-align: middle;
+            width: 120px;
+            height: 120px;
+        }
+        .center-cell {
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <h2>Playing Table</h2>
+    <p><strong>Game Status:</strong> {{ game_status }}</p>
+    <p><strong>Start Time:</strong> {{ start_time }}</p>
+
+    <h3>Bidding History</h3>
+    <table border="1" style="border-collapse:collapse;">
+        <tr>
+            {% for seat in players %}
+                <th>{{ seat }}</th>
+            {% endfor %}
+        </tr>
+        {% for i in range((bids|length + 3) // 4) %}
+        <tr>
+            {% for j in range(4) %}
+                <td>
+                    {% set idx = i * 4 + j %}
+                    {% if idx < bids|length %}
+                        {{ bids[idx].bid }}
+                    {% endif %}
+                </td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Table</h3>
+    <table class="table-layout" border="1">
+        <tr>
+            <td></td>
+            <td><strong>North</strong><br>{{ played_cards['North']|join(', ') }}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><strong>West</strong><br>{{ played_cards['West']|join(', ') }}</td>
+            <td class="center-cell">Table Center</td>
+            <td><strong>East</strong><br>{{ played_cards['East']|join(', ') }}</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td><strong>South</strong><br>{{ played_cards['South']|join(', ') }}</td>
+            <td></td>
+        </tr>
+    </table>
+
+    <h3>{{ current_player }}'s Turn</h3>
+    <p>Your cards:</p>
+    {% if not is_robot %}
+    <form method="post">
+        {% for card in hands[current_player] %}
+            <button type="submit" name="card" value="{{ card }}">{{ card }}</button>
+        {% endfor %}
+    </form>
+    {% else %}
+    <p>Robot is playing...</p>
+    <meta http-equiv="refresh" content="1">
+    {% endif %}
+
+    <a href="{{ url_for('home') }}">Back to Menu</a>
+    {% if game_status == "Finished" %}
+        <a href="{{ url_for('final') }}">View Final Result</a>
+    {% endif %}
+</body>
+</html>
